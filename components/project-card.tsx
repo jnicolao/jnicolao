@@ -1,73 +1,194 @@
-import { Card, CardContent } from "@/components/ui/card";
+"use client";
 
-interface ProjectCardProps {
-  title: string;
-  org: string;
-  period: string;
-  status: string;
-  problem: string;
-  role: string;
-  stack: string[];
-  outcomes: string[];
+import { useRef, useState } from "react";
+import Image from "next/image";
+import { ArrowUpRight, Github, Play } from "lucide-react";
+import { Card, CardContent } from "@/components/ui/card";
+import type { Project } from "@/lib/projects";
+
+// One colour per technology. Every shade keeps white text above 4.5:1.
+const chipColors: Record<string, string> = {
+  "Next.js": "bg-slate-950 text-white dark:bg-white dark:text-slate-950",
+  React: "bg-sky-700",
+  TypeScript: "bg-blue-700",
+  "Tailwind CSS": "bg-cyan-700",
+  Supabase: "bg-emerald-700",
+  Zod: "bg-indigo-700",
+  Vitest: "bg-lime-700",
+  Vite: "bg-purple-700",
+  Express: "bg-stone-600",
+  Nodemailer: "bg-green-700",
+  Recharts: "bg-red-700",
+  "Framer Motion": "bg-pink-700",
+  PostgreSQL: "bg-blue-800",
+  pgvector: "bg-sky-800",
+  Python: "bg-amber-700",
+  FastAPI: "bg-teal-700",
+  Pillow: "bg-rose-700",
+  Ollama: "bg-zinc-600",
+  Whisper: "bg-orange-700",
+  Qwen3: "bg-violet-700",
+  Kokoro: "bg-fuchsia-700",
+  "bge-m3": "bg-yellow-700",
+};
+
+const button =
+  "inline-flex h-10 items-center justify-center gap-1.5 rounded-md px-3 text-sm font-semibold bg-slate-900 text-white hover:bg-slate-700 dark:bg-slate-200 dark:text-slate-950 dark:hover:bg-slate-300 transition-colors duration-200";
+
+function StackChips({ stack }: { stack: string[] }) {
+  return (
+    <ul className="flex flex-wrap gap-1.5">
+      {stack.map((item) => (
+        <li
+          key={item}
+          className={`rounded-full px-2.5 py-0.5 text-[11px] font-semibold text-white font-sans ${chipColors[item] ?? "bg-slate-600"}`}
+        >
+          {item}
+        </li>
+      ))}
+    </ul>
+  );
 }
 
-const statusDots: Record<string, string> = {
-  "In production": "bg-emerald-500",
-  Deployed: "bg-sky-500",
-  "In development": "bg-amber-500",
-};
+function ProjectLinks({
+  title,
+  live,
+  repo,
+}: Pick<Project, "title" | "live" | "repo">) {
+  return (
+    <div className="grid grid-cols-2 gap-2 font-sans">
+      {live && (
+        <a
+          href={live}
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label={`Live site for ${title}`}
+          className={`${button} ${repo ? "" : "col-span-2"}`}
+        >
+          Live site
+          <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+        </a>
+      )}
+      {repo && (
+        <a
+          href={repo}
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label={`Source code for ${title} on GitHub`}
+          className={`${button} ${live ? "" : "col-span-2"}`}
+        >
+          <Github className="h-4 w-4" aria-hidden="true" />
+          Source
+        </a>
+      )}
+    </div>
+  );
+}
+
+interface ProjectCardProps extends Project {
+  headingLevel?: "h2" | "h3";
+  // For cards visible on first paint: skip lazy loading.
+  eager?: boolean;
+}
 
 export function ProjectCard({
   title,
-  org,
-  period,
-  status,
-  problem,
-  role,
+  description,
   stack,
-  outcomes,
+  image,
+  video,
+  repo,
+  live,
+  headingLevel: Heading = "h3",
+  eager = false,
 }: ProjectCardProps) {
+  const videoRef = useRef<HTMLVideoElement>(null);
+  const [playing, setPlaying] = useState(false);
+
+  // The recording plays on hover or keyboard focus, never on touch screens
+  // and never for visitors who asked for reduced motion.
+  const play = () => {
+    const el = videoRef.current;
+    const allowed = window.matchMedia(
+      "(hover: hover) and (prefers-reduced-motion: no-preference)",
+    ).matches;
+    if (!el || !allowed) return;
+    el.play()
+      .then(() => setPlaying(true))
+      .catch(() => {});
+  };
+  const stop = () => {
+    const el = videoRef.current;
+    if (!el) return;
+    el.pause();
+    el.currentTime = 0;
+    setPlaying(false);
+  };
+
   return (
-    <Card className="h-full overflow-hidden border-none backdrop-blur-xl bg-white/40 dark:bg-slate-800/30 rounded-2xl shadow-lg hover:shadow-xl hover:-translate-y-0.5 transition-all duration-300 border border-white/40 dark:border-slate-700/40 relative group">
-      <div className="absolute inset-0 bg-gradient-to-br from-white/60 to-transparent dark:from-slate-700/30 dark:to-transparent opacity-50 group-hover:opacity-70 transition-opacity duration-300"></div>
-      <div className="absolute -inset-1 bg-gradient-to-r from-indigo-200/20 via-sky-200/20 to-indigo-200/20 dark:from-indigo-800/20 dark:via-sky-800/20 dark:to-indigo-800/20 rounded-2xl blur opacity-30 group-hover:opacity-40 transition-opacity duration-300"></div>
-
-      <div className="relative z-10 h-full">
-        <CardContent className="flex h-full flex-col p-6">
-          <p className="text-xs font-medium tracking-wide uppercase text-indigo-700 dark:text-indigo-400 font-sans transition-colors duration-500">
-            {org}
-          </p>
-          <h3 className="mt-1 text-[22px] font-semibold leading-[1.2] tracking-tight font-sans text-gray-900 dark:text-white transition-colors duration-500">
-            {title}
-          </h3>
-          <p className="mt-1.5 mb-3 flex items-center gap-2 text-xs font-medium text-gray-600 dark:text-gray-300 font-sans transition-colors duration-500">
-            <span
-              className={`w-1.5 h-1.5 rounded-full ${statusDots[status] ?? "bg-indigo-500"}`}
-              aria-hidden="true"
-            ></span>
-            {status} · {period}
-          </p>
-
-          <p className="mb-4 text-[14px] font-light leading-snug tracking-tight text-gray-700 dark:text-gray-300 font-sans transition-colors duration-500">
-            {problem}
-          </p>
-
-          <ul className="space-y-2 pl-5 mb-4">
-            {outcomes.map((outcome, i) => (
-              <li
-                key={i}
-                className="text-[14px] text-gray-700 dark:text-gray-300 font-light leading-snug relative before:content-[''] before:absolute before:w-1.5 before:h-1.5 before:bg-indigo-400 dark:before:bg-indigo-500 before:rounded-sm before:left-[-20px] before:top-[6px] font-sans transition-colors duration-500"
+    <Card
+      onMouseEnter={play}
+      onMouseLeave={stop}
+      onFocus={play}
+      onBlur={(event) => {
+        if (!event.currentTarget.contains(event.relatedTarget)) stop();
+      }}
+      className="group flex h-full flex-col overflow-hidden bg-white dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-800 hover:border-slate-300 dark:hover:border-slate-700 shadow-none transition-colors duration-300"
+    >
+      {image && (
+        <div className="relative aspect-[16/10] overflow-hidden border-b border-slate-200 dark:border-slate-800 bg-slate-100 dark:bg-slate-800">
+          <Image
+            src={image.src}
+            alt={image.alt}
+            fill
+            loading={eager ? "eager" : "lazy"}
+            fetchPriority={eager ? "high" : "auto"}
+            sizes="(min-width: 1024px) 330px, (min-width: 640px) 50vw, 100vw"
+            className="object-cover object-top motion-safe:transition-transform motion-safe:duration-500 motion-safe:group-hover:scale-[1.03]"
+          />
+          {video && (
+            <>
+              <video
+                ref={videoRef}
+                src={video}
+                muted
+                loop
+                playsInline
+                preload="none"
+                tabIndex={-1}
+                aria-hidden="true"
+                className={`absolute inset-0 h-full w-full object-cover object-top transition-opacity duration-300 ${playing ? "opacity-100" : "opacity-0"}`}
+              />
+              <span
+                aria-hidden="true"
+                className={`absolute right-3 bottom-3 flex h-8 w-8 items-center justify-center rounded-full bg-slate-900/80 text-white transition-opacity duration-300 [@media(hover:none)]:hidden motion-reduce:hidden ${playing ? "opacity-0" : "opacity-100"}`}
               >
-                {outcome}
-              </li>
-            ))}
-          </ul>
+                <Play className="h-3.5 w-3.5 fill-current" />
+              </span>
+            </>
+          )}
+        </div>
+      )}
 
-          <p className="mt-auto pt-3 border-t border-indigo-200/50 dark:border-indigo-700/50 text-[12px] text-gray-600 dark:text-gray-400 font-light font-sans transition-colors duration-500">
-            {[role, ...stack].join(" · ")}
-          </p>
-        </CardContent>
-      </div>
+      <CardContent className="flex flex-1 flex-col p-6">
+        <Heading className="text-xl font-semibold tracking-tight text-slate-950 dark:text-white font-sans">
+          {title}
+        </Heading>
+
+        <div className="mt-3">
+          <StackChips stack={stack} />
+        </div>
+
+        <div className="mt-4 mb-5 space-y-2 text-sm leading-snug text-slate-700 dark:text-slate-300 font-sans">
+          {description.map((paragraph, i) => (
+            <p key={i}>{paragraph}</p>
+          ))}
+        </div>
+
+        <div className="mt-auto">
+          <ProjectLinks title={title} live={live} repo={repo} />
+        </div>
+      </CardContent>
     </Card>
   );
 }

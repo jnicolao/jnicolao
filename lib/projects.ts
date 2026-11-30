@@ -1,0 +1,227 @@
+export const projectCategories = [
+  "AI & Data",
+  "Web Apps",
+  "Open Source",
+  "Client Work",
+] as const;
+
+export interface Project {
+  title: string;
+  category: (typeof projectCategories)[number];
+  // Shown on the homepage, with only the first paragraph.
+  featured?: boolean;
+  // One or two short paragraphs.
+  description: string[];
+  stack: string[];
+  image?: { src: string; alt: string };
+  // A short screen recording, played over the image on hover.
+  video?: string;
+  repo?: string;
+  live?: string;
+}
+
+export const projects: Project[] = [
+  {
+    title: "FORM.",
+    category: "Web Apps",
+    featured: true,
+    description: [
+      "Built a showcase store with a real checkout and treated it like production: the server rebuilds every cart from its own catalogue, order creation is idempotent so a retry never places a second order, and webhooks are verified with a timestamped HMAC signature.",
+      "Shoppers order with one WhatsApp number instead of an address form and card details, pay by M-Pesa inside PickSpot, and the shop is paid only once they confirm delivery. The order tables are closed to the browser, each phone number is rate limited, and 31 unit tests run in a five-step CI pipeline.",
+    ],
+    stack: ["Next.js", "TypeScript", "Supabase", "Zod"],
+    image: {
+      src: "/images/projects/form.webp",
+      alt: "The FORM. storefront home page",
+    },
+    video: "/videos/projects/form.mp4",
+    repo: "https://github.com/jnicolao/form",
+    live: "https://form-essentials.vercel.app",
+  },
+  {
+    title: "Murmur",
+    category: "AI & Data",
+    featured: true,
+    description: [
+      "Built a voice journal that listens, understands and answers out loud in about 1.8 seconds, running entirely on the user's own machine with no cloud, no account and no API key.",
+      "Won back most of a second of reply time by measuring where it went, and built a crisis check that caught every one of 20 test cases, with no false alarm on 22 ordinary ones, before a single word of reply is generated.",
+    ],
+    stack: ["Next.js", "FastAPI", "Whisper", "Qwen3", "Kokoro", "PostgreSQL"],
+    image: {
+      src: "/images/projects/murmur.webp",
+      alt: "The Murmur journal screen with its talk button",
+    },
+    repo: "https://github.com/jnicolao/murmur",
+    live: "https://murmur-journal.vercel.app",
+  },
+  {
+    title: "droidconKE",
+    category: "Open Source",
+    featured: true,
+    description: [
+      "Organizer and Engineer at droidcon Kenya, Africa's largest mobile developer conference, with 230+ sessions delivered and 3,000+ attendees since 2018.",
+      "Built the Beyond Stacks track page with its own schedule, made feedback require a rating, and fixed schedule counts that screen readers were announcing as bare digits.",
+    ],
+    stack: ["Next.js", "React", "TypeScript", "Tailwind CSS"],
+    image: {
+      src: "/images/projects/droidcon.webp",
+      alt: "The droidcon Kenya website home page",
+    },
+    video: "/videos/projects/droidcon.mp4",
+    repo: "https://github.com/droidconKE/droidconKE2022Web",
+    live: "https://droidcon.co.ke",
+  },
+  {
+    title: "flutterconKE",
+    category: "Open Source",
+    description: [
+      "Gave the official FlutterCon Kenya website its first automated tests: added Vitest, pinned the date and feedback logic, and wired it into CI between lint and build.",
+      "Also built the Beyond Stacks track page with its own schedule and share card, and brought add-to-calendar, speaker materials and recordings to session pages.",
+    ],
+    stack: ["Next.js", "React", "TypeScript", "Tailwind CSS", "Vitest"],
+    image: {
+      src: "/images/projects/fluttercon.webp",
+      alt: "The FlutterCon Kenya website home page",
+    },
+    repo: "https://github.com/droidconKE/flutterconKE2024Web",
+    live: "https://fluttercondev.ke",
+  },
+  {
+    title: "Harmonizer",
+    category: "AI & Data",
+    description: [
+      "Built an AI system that turns a plain product description into a US tariff code, its duty rate and the customs ruling behind it, searching 35,804 tariff rows and 22,349 past rulings on a single laptop with open models.",
+      "Measured every stage on 1,000 held-out rulings and raised exact match at six digits from 15.9% to 43.4% before any language model was involved. A local Qwen3 model then added about six points on a 100-item dev split.",
+    ],
+    stack: ["Python", "pgvector", "Ollama", "Qwen3", "bge-m3"],
+    image: {
+      src: "/images/projects/harmonizer.webp",
+      alt: "Harmonizer's command-line output classifying a water bottle",
+    },
+    repo: "https://github.com/jnicolao/harmonizer",
+  },
+  {
+    title: "Clearway",
+    category: "AI & Data",
+    description: [
+      "Built a generator for realistic shipping paperwork (invoices, packing lists, bills of lading) where the position of every field and every planted error is known exactly. No public test set like it existed, because real documents are confidential.",
+      "Proved the labels instead of assuming them: tests confirm each box matches the ink to within one pixel, even through rotation and scan damage. 187 tests, all passing in CI.",
+    ],
+    stack: ["Python", "Pillow"],
+    image: {
+      src: "/images/projects/clearway.webp",
+      alt: "A commercial invoice generated by Clearway",
+    },
+    repo: "https://github.com/jnicolao/clearway",
+    live: "https://clearway-demo-tau.vercel.app",
+  },
+  {
+    title: "Acacia Lane",
+    category: "Web Apps",
+    description: [
+      "Built an online shop for Kenyan-made goods where checkout is a single field: a WhatsApp number. The address, the M-Pesa payment and the delivery are all handled through PickSpot.",
+      "Customers watch their order move from paid to delivered on a page that updates by itself, and the shop keeps the right state even when an update is lost, repeated or arrives late.",
+    ],
+    stack: ["Next.js", "React", "TypeScript", "Tailwind CSS", "Vitest"],
+    image: {
+      src: "/images/projects/acacia-lane.webp",
+      alt: "The Acacia Lane shop front page",
+    },
+    repo: "https://github.com/jnicolao/acacia-lane",
+    live: "https://acacia-lane.vercel.app",
+  },
+  {
+    title: "Support Ticket Tracker",
+    category: "Web Apps",
+    description: [
+      "Built a complete support ticket system: an Express and PostgreSQL API with a Next.js interface for creating, triaging and filtering tickets.",
+      "Proven by 28 integration tests that run against a real PostgreSQL database rather than mocks, on every pull request. Each update is a single database statement, so two people changing the same ticket cannot race each other.",
+    ],
+    stack: ["Express", "PostgreSQL", "Next.js", "TypeScript", "Zod", "Vitest"],
+    image: {
+      src: "/images/projects/support-ticket-tracker.webp",
+      alt: "The ticket list with its status filters",
+    },
+    repo: "https://github.com/jnicolao/support-ticket-tracker",
+  },
+  {
+    title: "FarmLens",
+    category: "Web Apps",
+    description: [
+      "Built a farm dashboard that turns one drone or satellite photo into a full report for smallholder farmers and agronomists: tree and canopy analysis, a seven-day forecast and agronomic recommendations.",
+    ],
+    stack: ["Next.js", "React", "TypeScript", "Tailwind CSS"],
+    image: {
+      src: "/images/projects/farmlens.webp",
+      alt: "The FarmLens dashboard before a farm image is uploaded",
+    },
+    repo: "https://github.com/jnicolao/farmlens",
+  },
+  {
+    title: "Task Manager",
+    category: "Web Apps",
+    description: [
+      "Built a task manager with time tracking and productivity analytics that works out completion rates, most productive hours and weekly trends entirely in the browser, with no server behind it.",
+    ],
+    stack: ["React", "TypeScript", "Vite", "Tailwind CSS"],
+    image: {
+      src: "/images/projects/task-manager.webp",
+      alt: "The Task Manager task list",
+    },
+    repo: "https://github.com/jnicolao/task-manager",
+    live: "https://task-manager-neon-kappa.vercel.app",
+  },
+  {
+    title: "Water AI",
+    category: "Web Apps",
+    description: [
+      "Designed and built a dashboard concept for water authorities, with quality readings, a locations map and prediction views, running on sample data.",
+    ],
+    stack: ["React", "TypeScript", "Recharts", "Framer Motion"],
+    image: {
+      src: "/images/projects/water-ai.webp",
+      alt: "The Water AI dashboard",
+    },
+    repo: "https://github.com/jnicolao/water-ai",
+    live: "https://water-ai.vercel.app",
+  },
+  {
+    title: "Nanoshine Cleaning",
+    category: "Client Work",
+    description: [
+      "Built and launched the company website for Nanoshine Cleaning, an eco-friendly cleaning service in Kenya, with service pages, online booking and a contact form that reaches the team by email.",
+    ],
+    stack: ["Next.js", "TypeScript", "Tailwind CSS", "Nodemailer"],
+    image: {
+      src: "/images/projects/nanoshine.webp",
+      alt: "The Nanoshine Cleaning website home page",
+    },
+    live: "https://nanoshine.vercel.app",
+  },
+  {
+    title: "Wakil Security",
+    category: "Client Work",
+    description: [
+      "Built the marketing site for Wakil Security, a personal-safety service where holding a button in the app summons a trained guard. It explains how the service works, the family and corporate plans, and takes waitlist sign-ups.",
+    ],
+    stack: ["Next.js", "TypeScript", "Tailwind CSS", "Nodemailer"],
+    image: {
+      src: "/images/projects/wakil-security.webp",
+      alt: "The Wakil Security website home page",
+    },
+    live: "https://wakil-security.vercel.app",
+  },
+  {
+    title: "Breezelectro",
+    category: "Client Work",
+    description: [
+      "Built a storefront for a Nairobi TV retailer with a quick TV finder, category browsing, and filters by brand, screen size, resolution, panel type and price.",
+    ],
+    stack: ["React", "TypeScript"],
+    image: {
+      src: "/images/projects/breezelectro.webp",
+      alt: "The Breezelectro storefront home page",
+    },
+    live: "https://breezelectro.vercel.app",
+  },
+];

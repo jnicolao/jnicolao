@@ -32,7 +32,7 @@ const personJsonLd = {
     "React",
     "Next.js",
     "TypeScript",
-    "Flutter",
+    "React Native",
     "Frontend Engineering",
   ],
   sameAs: [

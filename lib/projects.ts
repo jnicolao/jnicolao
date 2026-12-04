@@ -44,6 +44,51 @@ export const projects: Project[] = [
     live: "https://kirinyaga-dun.vercel.app",
   },
   {
+    title: "Leso",
+    category: "Web Apps",
+    description: [
+      "Built a studio for designing a kanga, the printed cloth of the East African coast: choose from eight borders, six centres, ten colourways and twenty Swahili sayings, or type your own. Nothing on the cloth is a picture. Every pattern is drawn in code as SVG.",
+      "Each design is a short code in the address, so every cloth has its own link, the Back button undoes a choice, and the same code draws the same cloth on the server and in the browser. Designs download as a 3200 by 2240 PNG, and 37 tests check the codes, the patterns and the colour contrast in CI.",
+    ],
+    stack: ["Next.js", "React", "SVG", "TypeScript", "Tailwind CSS", "Vitest"],
+    image: {
+      src: "/images/projects/leso.webp",
+      alt: "The Leso home page, with a pink and green kanga behind the title",
+    },
+    repo: "https://github.com/dr-justo/leso",
+    live: "https://leso-alpha.vercel.app",
+  },
+  {
+    title: "Mwinuko Roasters",
+    category: "Web Apps",
+    description: [
+      "Built a brand site for a Kenyan coffee roaster that does not exist: three coffees told by the height they grow at, followed from the cherry to the cup in four full-screen chapters that stack as you scroll, with no scroll library. The roaster and its photographs are made up and the site says so. Every statement about how the coffee is grown, washed, dried, graded, roasted and brewed carries a numbered source.",
+      "The roast is a curve you can drag: one function gives the bean temperature, and the roast level and four taste bars follow from the minute the beans are dropped. Underneath, the chart is a range input, so it works from the keyboard. The bag lives in the browser with no state library, the coffee bags are drawn in code as SVG, and 34 tests run in CI.",
+    ],
+    stack: ["Next.js", "React", "SVG", "TypeScript", "Tailwind CSS", "Vitest"],
+    image: {
+      src: "/images/projects/mwinuko-roasters.webp",
+      alt: "The Mwinuko Roasters home page, with coffee bushes on a misty hillside at sunrise behind the title",
+    },
+    repo: "https://github.com/dr-justo/mwinuko-roasters",
+    live: "https://mwinuko-roasters.vercel.app",
+  },
+  {
+    title: "Kete",
+    category: "Web Apps",
+    description: [
+      "Built Bao, the four-row mancala of the Swahili coast, to play in a browser against the computer: the full game with its seeds in hand and its house, the simpler game beginners learn on, seven lessons that each ask for a move, and a 1994 Zanzibar championship game to step through. The rules engine is one file with no dependencies, and I checked it by replaying that championship game: all 52 recorded moves have to be legal.",
+      "The opponent is a negamax search with alpha-beta pruning at three depths, and the same position always gets the same move. The board is 32 buttons in a grid, so it works from the keyboard and reads out to a screen reader, and every move is played out one seed at a time from the steps the engine returns. Every fact about the game carries a numbered source, and 46 tests run in CI.",
+    ],
+    stack: ["Next.js", "React", "TypeScript", "Tailwind CSS", "Vitest"],
+    image: {
+      src: "/images/projects/kete.webp",
+      alt: "The Kete home page, with a carved wooden Bao board part of the way through a game",
+    },
+    repo: "https://github.com/dr-justo/kete",
+    live: "https://kete-nine.vercel.app",
+  },
+  {
     title: "FORM.",
     category: "Web Apps",
     featured: true,

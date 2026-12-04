@@ -74,6 +74,21 @@ export const projects: Project[] = [
     live: "https://mwinuko-roasters.vercel.app",
   },
   {
+    title: "Kete",
+    category: "Web Apps",
+    description: [
+      "Built Bao, the four-row mancala of the Swahili coast, to play in a browser against the computer: the full game with its seeds in hand and its house, the simpler game beginners learn on, seven lessons that each ask for a move, and a 1994 Zanzibar championship game to step through. The rules engine is one file with no dependencies, and I checked it by replaying that championship game: all 52 recorded moves have to be legal.",
+      "The opponent is a negamax search with alpha-beta pruning at three depths, and the same position always gets the same move. The board is 32 buttons in a grid, so it works from the keyboard and reads out to a screen reader, and every move is played out one seed at a time from the steps the engine returns. Every fact about the game carries a numbered source, and 46 tests run in CI.",
+    ],
+    stack: ["Next.js", "React", "TypeScript", "Tailwind CSS", "Vitest"],
+    image: {
+      src: "/images/projects/kete.webp",
+      alt: "The Kete home page, with a carved wooden Bao board part of the way through a game",
+    },
+    repo: "https://github.com/dr-justo/kete",
+    live: "https://kete-nine.vercel.app",
+  },
+  {
     title: "FORM.",
     category: "Web Apps",
     featured: true,

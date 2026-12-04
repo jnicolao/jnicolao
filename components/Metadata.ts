@@ -1,11 +1,11 @@
 import { Metadata } from "next";
 
 const url = "https://jnicolao.com";
-const icon = "/icons/android-chrome-512x512.png";
+const icon = "/icons/favicon-32x32.png";
 const ogImageUrl = `${url}/images/og.jpg`;
 
 const description =
-  "Justine Nicolao is a Software Engineer in Nairobi, Kenya, building web and mobile products with Next.js, React, TypeScript and Flutter.";
+  "Justine Nicolao is a Software Engineer in Nairobi, Kenya, building web and mobile products with Next.js, React, TypeScript and React Native.";
 
 export const metadata: Metadata = {
   title: "Justine Nicolao | Software Engineer",
@@ -18,7 +18,7 @@ export const metadata: Metadata = {
     "Frontend Engineer Kenya",
     "React Developer",
     "Next.js Developer",
-    "Flutter Developer",
+    "React Native Developer",
   ],
   creator: "Justine Nicolao",
   authors: [{ name: "Justine Nicolao", url }],
@@ -65,11 +65,6 @@ export const metadata: Metadata = {
         rel: "icon",
         url: "/icons/favicon-16x16.png",
         sizes: "16x16",
-      },
-      {
-        rel: "icon",
-        url: "/icons/favicon-32x32.png",
-        sizes: "32x32",
       },
     ],
   },

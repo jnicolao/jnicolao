@@ -22,6 +22,28 @@ export interface Project {
 
 export const projects: Project[] = [
   {
+    title: "Kirinyaga",
+    category: "Web Apps",
+    description: [
+      "Built a field guide to Mount Kenya where scrolling walks three real routes to Point Lenana across a 3D model of the mountain, with the altitude, the vegetation belt and an elevation profile keeping pace. A custom shader draws the terrain from open elevation data, and the routes come from OpenStreetMap.",
+      "Packed the elevation grid from 2 MB down to 460 KB, corrected its altitudes to the surveyed figure at every stop, and gave every figure on the page a numbered source. 73 tests check the maths and the generated data in CI, and visitors without WebGL get a still contour map instead.",
+    ],
+    stack: [
+      "Next.js",
+      "three.js",
+      "WebGL",
+      "TypeScript",
+      "Tailwind CSS",
+      "Vitest",
+    ],
+    image: {
+      src: "/images/projects/kirinyaga.webp",
+      alt: "The Kirinyaga home page, with Mount Kenya drawn in relief behind the title",
+    },
+    repo: "https://github.com/dr-justo/kirinyaga",
+    live: "https://kirinyaga-dun.vercel.app",
+  },
+  {
     title: "FORM.",
     category: "Web Apps",
     featured: true,

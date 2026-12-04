@@ -44,6 +44,21 @@ export const projects: Project[] = [
     live: "https://kirinyaga-dun.vercel.app",
   },
   {
+    title: "Leso",
+    category: "Web Apps",
+    description: [
+      "Built a studio for designing a kanga, the printed cloth of the East African coast: choose from eight borders, six centres, ten colourways and twenty Swahili sayings, or type your own. Nothing on the cloth is a picture. Every pattern is drawn in code as SVG.",
+      "Each design is a short code in the address, so every cloth has its own link, the Back button undoes a choice, and the same code draws the same cloth on the server and in the browser. Designs download as a 3200 by 2240 PNG, and 37 tests check the codes, the patterns and the colour contrast in CI.",
+    ],
+    stack: ["Next.js", "React", "SVG", "TypeScript", "Tailwind CSS", "Vitest"],
+    image: {
+      src: "/images/projects/leso.webp",
+      alt: "The Leso home page, with a pink and green kanga behind the title",
+    },
+    repo: "https://github.com/dr-justo/leso",
+    live: "https://leso-alpha.vercel.app",
+  },
+  {
     title: "FORM.",
     category: "Web Apps",
     featured: true,

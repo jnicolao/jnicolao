@@ -59,6 +59,21 @@ export const projects: Project[] = [
     live: "https://leso-alpha.vercel.app",
   },
   {
+    title: "Mwinuko Roasters",
+    category: "Web Apps",
+    description: [
+      "Built a brand site for a Kenyan coffee roaster that does not exist: three coffees told by the height they grow at, followed from the cherry to the cup in four full-screen chapters that stack as you scroll, with no scroll library. The roaster and its photographs are made up and the site says so. Every statement about how the coffee is grown, washed, dried, graded, roasted and brewed carries a numbered source.",
+      "The roast is a curve you can drag: one function gives the bean temperature, and the roast level and four taste bars follow from the minute the beans are dropped. Underneath, the chart is a range input, so it works from the keyboard. The bag lives in the browser with no state library, the coffee bags are drawn in code as SVG, and 34 tests run in CI.",
+    ],
+    stack: ["Next.js", "React", "SVG", "TypeScript", "Tailwind CSS", "Vitest"],
+    image: {
+      src: "/images/projects/mwinuko-roasters.webp",
+      alt: "The Mwinuko Roasters home page, with coffee bushes on a misty hillside at sunrise behind the title",
+    },
+    repo: "https://github.com/dr-justo/mwinuko-roasters",
+    live: "https://mwinuko-roasters.vercel.app",
+  },
+  {
     title: "FORM.",
     category: "Web Apps",
     featured: true,

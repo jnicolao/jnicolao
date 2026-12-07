@@ -22,71 +22,65 @@ export interface Project {
 
 export const projects: Project[] = [
   {
-    title: "Kirinyaga",
+    title: "Mfukoni",
     category: "Web Apps",
     description: [
-      "Built a field guide to Mount Kenya where scrolling walks three real routes to Point Lenana across a 3D model of the mountain, with the altitude, the vegetation belt and an elevation profile keeping pace. A custom shader draws the terrain from open elevation data, and the routes come from OpenStreetMap.",
-      "Packed the elevation grid from 2 MB down to 460 KB, corrected its altitudes to the surveyed figure at every stop, and gave every figure on the page a numbered source. 73 tests check the maths and the generated data in CI, and visitors without WebGL get a still contour map instead.",
+      "Built a net-pay calculator for Kenya that shows its working. You enter a monthly salary and it takes off PAYE, NSSF, SHIF and the Housing Levy, lays the sum out in five steps, and cites each rate to the Act, regulation or notice that sets it. It allows for pension contributions, mortgage interest and insurance relief up to the limits in the Income Tax Act, and it runs backwards too: give it a take-home figure and it finds the gross salary that pays it.",
+      "Every rate lives in one file with the date it was read, the sums are done in whole cents, and nothing you type leaves the browser. A weekly job re-reads the Kenya Revenue Authority and NSSF pages and opens an issue if either has changed, and the page warns its reader once the rates are more than 120 days old. 34 tests run in CI, among them salaries worked out by hand.",
+    ],
+    stack: ["Next.js", "React", "TypeScript", "Tailwind CSS", "Vitest"],
+    image: {
+      src: "/images/projects/mfukoni.webp",
+      alt: "The Mfukoni calculator showing a take-home pay of 70,441.65 shillings from a gross salary of 100,000, with a bar dividing the salary between take-home, PAYE, NSSF and SHIF",
+    },
+    repo: "https://github.com/dr-justo/mfukoni",
+    live: "https://mfukoni-delta.vercel.app",
+  },
+  {
+    title: "Hubbub",
+    category: "Web Apps",
+    featured: true,
+    description: [
+      "Built a drum machine that runs in a browser tab, with no recordings in it. Its eight voices are synthesised with the Web Audio API at the moment they are struck: the kick is a sine wave falling in pitch, the snare a short tone under filtered noise, the clap three bursts a few milliseconds apart. You click or drag across sixteen steps to write a pattern, set the tempo and swing, and watch it turn on a wheel that is drawn from the audio clock.",
+      "A timer only wakes a scheduler, which books each step 120 milliseconds ahead at an exact time on the audio clock, so the beat does not drift. A whole pattern packs into 36 bytes and travels in the link, and Save WAV renders two bars through the same voices offline. The grid works from the keyboard and reads to a screen reader, and 22 tests check the pattern encoding, the clock arithmetic and the WAV writer in CI.",
     ],
     stack: [
       "Next.js",
-      "three.js",
-      "WebGL",
+      "React",
+      "Web Audio API",
+      "Canvas",
       "TypeScript",
       "Tailwind CSS",
       "Vitest",
     ],
     image: {
-      src: "/images/projects/kirinyaga.webp",
-      alt: "The Kirinyaga home page, with Mount Kenya drawn in relief behind the title",
+      src: "/images/projects/hubbub.webp",
+      alt: "The Hubbub drum machine playing, with a grid of coloured steps beside a dark wheel that has a ring for each voice",
     },
-    repo: "https://github.com/dr-justo/kirinyaga",
-    live: "https://kirinyaga-dun.vercel.app",
+    repo: "https://github.com/dr-justo/hubbub",
+    live: "https://hubbub-seven.vercel.app",
   },
   {
-    title: "Leso",
+    title: "Njia",
     category: "Web Apps",
     description: [
-      "Built a studio for designing a kanga, the printed cloth of the East African coast: choose from eight borders, six centres, ten colourways and twenty Swahili sayings, or type your own. Nothing on the cloth is a picture. Every pattern is drawn in code as SVG.",
-      "Each design is a short code in the address, so every cloth has its own link, the Back button undoes a choice, and the same code draws the same cloth on the server and in the browser. Designs download as a 3200 by 2240 PNG, and 37 tests check the codes, the patterns and the colour contrast in CI.",
+      "Built a map of Nairobi by route number. OpenStreetMap's volunteers have drawn 136 numbered matatu and bus routes around the city along 926 km of road, and Njia puts all of them on one dark map, brighter where more routes share a road. You can find a route by its number, see what leaves a terminus, or point at any road to see what runs along it. The page also says what the data does not know: which lines have gaps, how few have stops, and that it is not a timetable.",
+      "A build script reads 267 numbered route relations from the Overpass API, cuts them into the 2,943 stretches of road they share, counts the route numbers on each, and renders the hillshaded relief itself. The map is one image under one canvas, with no map library: five prebuilt paths drawn through a transform, and hit testing by bounding box and then by segment. Every figure in the text is computed from the data, and 24 tests check the routes, the map file and the citations in CI.",
     ],
-    stack: ["Next.js", "React", "SVG", "TypeScript", "Tailwind CSS", "Vitest"],
-    image: {
-      src: "/images/projects/leso.webp",
-      alt: "The Leso home page, with a pink and green kanga behind the title",
-    },
-    repo: "https://github.com/dr-justo/leso",
-    live: "https://leso-alpha.vercel.app",
-  },
-  {
-    title: "Mwinuko Roasters",
-    category: "Web Apps",
-    description: [
-      "Built a brand site for a Kenyan coffee roaster that does not exist: three coffees told by the height they grow at, followed from the cherry to the cup in four full-screen chapters that stack as you scroll, with no scroll library. The roaster and its photographs are made up and the site says so. Every statement about how the coffee is grown, washed, dried, graded, roasted and brewed carries a numbered source.",
-      "The roast is a curve you can drag: one function gives the bean temperature, and the roast level and four taste bars follow from the minute the beans are dropped. Underneath, the chart is a range input, so it works from the keyboard. The bag lives in the browser with no state library, the coffee bags are drawn in code as SVG, and 34 tests run in CI.",
+    stack: [
+      "Next.js",
+      "React",
+      "Canvas",
+      "TypeScript",
+      "Tailwind CSS",
+      "Vitest",
     ],
-    stack: ["Next.js", "React", "SVG", "TypeScript", "Tailwind CSS", "Vitest"],
     image: {
-      src: "/images/projects/mwinuko-roasters.webp",
-      alt: "The Mwinuko Roasters home page, with coffee bushes on a misty hillside at sunrise behind the title",
+      src: "/images/projects/njia.webp",
+      alt: "The Njia home page, with a dark map of the roads around Nairobi drawn brighter where more routes share them",
     },
-    repo: "https://github.com/dr-justo/mwinuko-roasters",
-    live: "https://mwinuko-roasters.vercel.app",
-  },
-  {
-    title: "Kete",
-    category: "Web Apps",
-    description: [
-      "Built Bao, the four-row mancala of the Swahili coast, to play in a browser against the computer: the full game with its seeds in hand and its house, the simpler game beginners learn on, seven lessons that each ask for a move, and a 1994 Zanzibar championship game to step through. The rules engine is one file with no dependencies, and I checked it by replaying that championship game: all 52 recorded moves have to be legal.",
-      "The opponent is a negamax search with alpha-beta pruning at three depths, and the same position always gets the same move. The board is 32 buttons in a grid, so it works from the keyboard and reads out to a screen reader, and every move is played out one seed at a time from the steps the engine returns. Every fact about the game carries a numbered source, and 46 tests run in CI.",
-    ],
-    stack: ["Next.js", "React", "TypeScript", "Tailwind CSS", "Vitest"],
-    image: {
-      src: "/images/projects/kete.webp",
-      alt: "The Kete home page, with a carved wooden Bao board part of the way through a game",
-    },
-    repo: "https://github.com/dr-justo/kete",
-    live: "https://kete-nine.vercel.app",
+    repo: "https://github.com/dr-justo/njia",
+    live: "https://njia-omega.vercel.app",
   },
   {
     title: "Railhead",
@@ -111,9 +105,75 @@ export const projects: Project[] = [
     live: "https://railhead-fawn.vercel.app",
   },
   {
+    title: "Kete",
+    category: "Web Apps",
+    description: [
+      "Built Bao, the four-row mancala of the Swahili coast, to play in a browser against the computer: the full game with its seeds in hand and its house, the simpler game beginners learn on, seven lessons that each ask for a move, and a 1994 Zanzibar championship game to step through. The rules engine is one file with no dependencies, and I checked it by replaying that championship game: all 52 recorded moves have to be legal.",
+      "The opponent is a negamax search with alpha-beta pruning at three depths, and the same position always gets the same move. The board is 32 buttons in a grid, so it works from the keyboard and reads out to a screen reader, and every move is played out one seed at a time from the steps the engine returns. Every fact about the game carries a numbered source, and 46 tests run in CI.",
+    ],
+    stack: ["Next.js", "React", "TypeScript", "Tailwind CSS", "Vitest"],
+    image: {
+      src: "/images/projects/kete.webp",
+      alt: "The Kete home page, with a carved wooden Bao board part of the way through a game",
+    },
+    repo: "https://github.com/dr-justo/kete",
+    live: "https://kete-nine.vercel.app",
+  },
+  {
+    title: "Mwinuko Roasters",
+    category: "Web Apps",
+    description: [
+      "Built a brand site for a Kenyan coffee roaster that does not exist: three coffees told by the height they grow at, followed from the cherry to the cup in four full-screen chapters that stack as you scroll, with no scroll library. The roaster and its photographs are made up and the site says so. Every statement about how the coffee is grown, washed, dried, graded, roasted and brewed carries a numbered source.",
+      "The roast is a curve you can drag: one function gives the bean temperature, and the roast level and four taste bars follow from the minute the beans are dropped. Underneath, the chart is a range input, so it works from the keyboard. The bag lives in the browser with no state library, the coffee bags are drawn in code as SVG, and 34 tests run in CI.",
+    ],
+    stack: ["Next.js", "React", "SVG", "TypeScript", "Tailwind CSS", "Vitest"],
+    image: {
+      src: "/images/projects/mwinuko-roasters.webp",
+      alt: "The Mwinuko Roasters home page, with coffee bushes on a misty hillside at sunrise behind the title",
+    },
+    repo: "https://github.com/dr-justo/mwinuko-roasters",
+    live: "https://mwinuko-roasters.vercel.app",
+  },
+  {
+    title: "Leso",
+    category: "Web Apps",
+    description: [
+      "Built a studio for designing a kanga, the printed cloth of the East African coast: choose from eight borders, six centres, ten colourways and twenty Swahili sayings, or type your own. Nothing on the cloth is a picture. Every pattern is drawn in code as SVG.",
+      "Each design is a short code in the address, so every cloth has its own link, the Back button undoes a choice, and the same code draws the same cloth on the server and in the browser. Designs download as a 3200 by 2240 PNG, and 37 tests check the codes, the patterns and the colour contrast in CI.",
+    ],
+    stack: ["Next.js", "React", "SVG", "TypeScript", "Tailwind CSS", "Vitest"],
+    image: {
+      src: "/images/projects/leso.webp",
+      alt: "The Leso home page, with a pink and green kanga behind the title",
+    },
+    repo: "https://github.com/dr-justo/leso",
+    live: "https://leso-alpha.vercel.app",
+  },
+  {
+    title: "Kirinyaga",
+    category: "Web Apps",
+    description: [
+      "Built a field guide to Mount Kenya where scrolling walks three real routes to Point Lenana across a 3D model of the mountain, with the altitude, the vegetation belt and an elevation profile keeping pace. A custom shader draws the terrain from open elevation data, and the routes come from OpenStreetMap.",
+      "Packed the elevation grid from 2 MB down to 460 KB, corrected its altitudes to the surveyed figure at every stop, and gave every figure on the page a numbered source. 73 tests check the maths and the generated data in CI, and visitors without WebGL get a still contour map instead.",
+    ],
+    stack: [
+      "Next.js",
+      "three.js",
+      "WebGL",
+      "TypeScript",
+      "Tailwind CSS",
+      "Vitest",
+    ],
+    image: {
+      src: "/images/projects/kirinyaga.webp",
+      alt: "The Kirinyaga home page, with Mount Kenya drawn in relief behind the title",
+    },
+    repo: "https://github.com/dr-justo/kirinyaga",
+    live: "https://kirinyaga-dun.vercel.app",
+  },
+  {
     title: "FORM.",
     category: "Web Apps",
-    featured: true,
     description: [
       "Built a showcase store with a real checkout and treated it like production: the server rebuilds every cart from its own catalogue, order creation is idempotent so a retry never places a second order, and webhooks are verified with a timestamped HMAC signature.",
       "Shoppers order with one WhatsApp number instead of an address form and card details, pay by M-Pesa inside PickSpot, and the shop is paid only once they confirm delivery. The order tables are closed to the browser, each phone number is rate limited, and 31 unit tests run in a five-step CI pipeline.",

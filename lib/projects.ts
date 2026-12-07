@@ -133,6 +133,29 @@ export const projects: Project[] = [
     live: "https://njia-omega.vercel.app",
   },
   {
+    title: "Hubbub",
+    category: "Web Apps",
+    description: [
+      "Built a drum machine that runs in a browser tab, with no recordings in it. Its eight voices are synthesised with the Web Audio API at the moment they are struck: the kick is a sine wave falling in pitch, the snare a short tone under filtered noise, the clap three bursts a few milliseconds apart. You click or drag across sixteen steps to write a pattern, set the tempo and swing, and watch it turn on a wheel that is drawn from the audio clock.",
+      "A timer only wakes a scheduler, which books each step 120 milliseconds ahead at an exact time on the audio clock, so the beat does not drift. A whole pattern packs into 36 bytes and travels in the link, and Save WAV renders two bars through the same voices offline. The grid works from the keyboard and reads to a screen reader, and 22 tests check the pattern encoding, the clock arithmetic and the WAV writer in CI.",
+    ],
+    stack: [
+      "Next.js",
+      "React",
+      "Web Audio API",
+      "Canvas",
+      "TypeScript",
+      "Tailwind CSS",
+      "Vitest",
+    ],
+    image: {
+      src: "/images/projects/hubbub.webp",
+      alt: "The Hubbub drum machine playing, with a grid of coloured steps beside a dark wheel that has a ring for each voice",
+    },
+    repo: "https://github.com/dr-justo/hubbub",
+    live: "https://hubbub-seven.vercel.app",
+  },
+  {
     title: "FORM.",
     category: "Web Apps",
     featured: true,

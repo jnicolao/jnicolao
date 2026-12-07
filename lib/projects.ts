@@ -111,6 +111,28 @@ export const projects: Project[] = [
     live: "https://railhead-fawn.vercel.app",
   },
   {
+    title: "Njia",
+    category: "Web Apps",
+    description: [
+      "Built a map of Nairobi by route number. OpenStreetMap's volunteers have drawn 136 numbered matatu and bus routes around the city along 926 km of road, and Njia puts all of them on one dark map, brighter where more routes share a road. You can find a route by its number, see what leaves a terminus, or point at any road to see what runs along it. The page also says what the data does not know: which lines have gaps, how few have stops, and that it is not a timetable.",
+      "A build script reads 267 numbered route relations from the Overpass API, cuts them into the 2,943 stretches of road they share, counts the route numbers on each, and renders the hillshaded relief itself. The map is one image under one canvas, with no map library: five prebuilt paths drawn through a transform, and hit testing by bounding box and then by segment. Every figure in the text is computed from the data, and 24 tests check the routes, the map file and the citations in CI.",
+    ],
+    stack: [
+      "Next.js",
+      "React",
+      "Canvas",
+      "TypeScript",
+      "Tailwind CSS",
+      "Vitest",
+    ],
+    image: {
+      src: "/images/projects/njia.webp",
+      alt: "The Njia home page, with a dark map of the roads around Nairobi drawn brighter where more routes share them",
+    },
+    repo: "https://github.com/dr-justo/njia",
+    live: "https://njia-omega.vercel.app",
+  },
+  {
     title: "FORM.",
     category: "Web Apps",
     featured: true,

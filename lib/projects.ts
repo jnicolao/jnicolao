@@ -89,6 +89,28 @@ export const projects: Project[] = [
     live: "https://kete-nine.vercel.app",
   },
   {
+    title: "Railhead",
+    category: "Web Apps",
+    description: [
+      "Built a scroll story of the Uganda Railway, laid from Mombasa to Lake Victoria between 1896 and 1901. Eleven chapters run beside a relief map, and as you read, the railhead moves up the line: a counter gives the mile it has reached and a profile shows the height it has climbed. Every date and figure is quoted from one of 37 numbered sources, most of them written at the time, and where two sources disagree the page gives both.",
+      "A build script joins three OpenStreetMap relations into one 929 km line, reads the height of the ground every half kilometre from open elevation tiles, and renders the hillshaded relief itself. The map is one image under one canvas, with no map library, and the mile counter is anchored at the thirteen stations whose mileage is on record instead of converting kilometres. 23 tests check the line, the chapters and the citations in CI.",
+    ],
+    stack: [
+      "Next.js",
+      "React",
+      "Canvas",
+      "TypeScript",
+      "Tailwind CSS",
+      "Vitest",
+    ],
+    image: {
+      src: "/images/projects/railhead.webp",
+      alt: "The Railhead home page, with a relief map of Kenya and the railway dotted from Mombasa to Lake Victoria",
+    },
+    repo: "https://github.com/dr-justo/railhead",
+    live: "https://railhead-fawn.vercel.app",
+  },
+  {
     title: "FORM.",
     category: "Web Apps",
     featured: true,

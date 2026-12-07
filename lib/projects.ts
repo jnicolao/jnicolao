@@ -156,6 +156,21 @@ export const projects: Project[] = [
     live: "https://hubbub-seven.vercel.app",
   },
   {
+    title: "Mfukoni",
+    category: "Web Apps",
+    description: [
+      "Built a net-pay calculator for Kenya that shows its working. You enter a monthly salary and it takes off PAYE, NSSF, SHIF and the Housing Levy, lays the sum out in five steps, and cites each rate to the Act, regulation or notice that sets it. It allows for pension contributions, mortgage interest and insurance relief up to the limits in the Income Tax Act, and it runs backwards too: give it a take-home figure and it finds the gross salary that pays it.",
+      "Every rate lives in one file with the date it was read, the sums are done in whole cents, and nothing you type leaves the browser. A weekly job re-reads the Kenya Revenue Authority and NSSF pages and opens an issue if either has changed, and the page warns its reader once the rates are more than 120 days old. 34 tests run in CI, among them salaries worked out by hand.",
+    ],
+    stack: ["Next.js", "React", "TypeScript", "Tailwind CSS", "Vitest"],
+    image: {
+      src: "/images/projects/mfukoni.webp",
+      alt: "The Mfukoni calculator showing a take-home pay of 70,441.65 shillings from a gross salary of 100,000, with a bar dividing the salary between take-home, PAYE, NSSF and SHIF",
+    },
+    repo: "https://github.com/dr-justo/mfukoni",
+    live: "https://mfukoni-delta.vercel.app",
+  },
+  {
     title: "FORM.",
     category: "Web Apps",
     featured: true,

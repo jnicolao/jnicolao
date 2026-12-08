@@ -57,6 +57,7 @@ export const projects: Project[] = [
       src: "/images/projects/hubbub.webp",
       alt: "The Hubbub drum machine playing, with a grid of coloured steps beside a dark wheel that has a ring for each voice",
     },
+    video: "/videos/projects/hubbub.mp4",
     repo: "https://github.com/dr-justo/hubbub",
     live: "https://hubbub-seven.vercel.app",
   },
